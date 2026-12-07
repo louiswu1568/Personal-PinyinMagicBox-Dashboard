@@ -358,6 +358,13 @@
     engDisplayText: document.getElementById("eng-display-text"),
     engSubPhonics: document.getElementById("eng-sub-phonics"),
     btnEngSpeak: document.getElementById("btn-eng-speak"),
+    btnEngVideo: document.getElementById("btn-eng-video"),
+    engPhonicsTip: document.getElementById("eng-phonics-tip"),
+    engVideoModal: document.getElementById("eng-video-modal"),
+    btnCloseEngVideo: document.getElementById("btn-close-eng-video"),
+    btnEngVidB1: document.getElementById("btn-eng-vid-b1"),
+    btnEngVidB2: document.getElementById("btn-eng-vid-b2"),
+    engVideoIframe: document.getElementById("eng-video-iframe"),
     engPromptText: document.getElementById("eng-prompt-text"),
     engOptionsGrid: document.getElementById("eng-options-grid"),
     engFeedbackBanner: document.getElementById("eng-feedback-banner"),
@@ -2181,7 +2188,47 @@
       return { emoji: fallbackEmoji, text: str };
     },
 
+    HOORAY_PHONICS_MAP: {
+      A: "📘 第1冊：A a /æ/ /æ/ apple 🍎（嘴巴張大咬蘋果！）",
+      B: "📘 第1冊：B b /b/ /b/ ball ⚽（雙唇輕輕爆破音！）",
+      C: "📘 第1冊：C c /k/ /k/ cat 🐱（喉嚨輕輕發咳音！）",
+      D: "📘 第1冊：D d /d/ /d/ dog 🐶（舌尖輕彈上牙齦！）",
+      E: "📘 第1冊：E e /ɛ/ /ɛ/ elephant 🐘（微笑露出一指寬！）",
+      F: "📘 第1冊：F f /f/ /f/ fish 🐟（上排牙齒輕咬下唇吹氣！）",
+      G: "📘 第1冊：G g /g/ /g/ goat 🐐（喉嚨震動發 /g/！）",
+      H: "📘 第1冊：H h /h/ /h/ hat 👒（哈一口熱氣的氣音！）",
+      I: "📘 第1冊：I i /ɪ/ /ɪ/ igloo 🧊（短促輕快念 /ɪ/！）",
+      J: "📘 第1冊：J j /dʒ/ /dʒ/ jam 🍓（嘴巴微翹發 /dʒ/！）",
+      K: "📘 第1冊：K k /k/ /k/ kite 🪁（和 C 一樣清脆的 /k/！）",
+      L: "📘 第1冊：L l /l/ /l/ lion 🦁（舌尖頂住上顎發 /l/！）",
+      M: "📘 第1冊：M m /m/ /m/ monkey 🐒（雙唇緊閉鼻音 /m/！）",
+      N: "📗 第2冊：N n /n/ /n/ nose 👃（舌尖頂上顎鼻音 /n/！）",
+      O: "📗 第2冊：O o /ɑ/ /ɑ/ octopus 🐙（嘴巴圓圓念 /ɑ/！）",
+      P: "📗 第2冊：P p /p/ /p/ pig 🐷（雙唇用力吐氣 /p/！）",
+      Q: "📗 第2冊：Q q /kw/ /kw/ queen 👑（嘴巴嘟圓念 /kw/！）",
+      R: "📗 第2冊：R r /r/ /r/ rabbit 🐰（舌頭捲起來不碰上顎！）",
+      S: "📗 第2冊：S s /s/ /s/ sun ☀️（像小蛇嘶嘶叫 /s/！）",
+      T: "📗 第2冊：T t /t/ /t/ tiger 🐯（舌尖彈出氣音 /t/！）",
+      U: "📗 第2冊：U u /ʌ/ /ʌ/ umbrella ☂️（輕鬆張口念 /ʌ/！）",
+      V: "📗 第2冊：V v /v/ /v/ van 🚐（上齒輕咬下唇震動 /v/！）",
+      W: "📗 第2冊：W w /w/ /w/ watch ⌚（嘟起小嘴念 /w/！）",
+      X: "📗 第2冊：X x /ks/ /ks/ box 📦（字尾念 /ks/！）",
+      Y: "📗 第2冊：Y y /j/ /j/ yo-yo 🪀（嘴角向兩旁拉念 /j/！）",
+      Z: "📗 第2冊：Z z /z/ /z/ zebra 🦓（像蜜蜂嗡嗡震動 /z/！）"
+    },
+
+    updateHoorayPhonicsTip(q) {
+      if (!DOM.engPhonicsTip || !q) return;
+      const raw = String(q.display_text || q.phonics || q.answer_en || "").trim().toUpperCase();
+      const firstChar = raw.charAt(0);
+      const tip = this.HOORAY_PHONICS_MAP[firstChar]
+        || `🎶 翰林 Hooray Phonics：${q.phonics || q.display_text || ""}（點圖卡聽發音練習！）`;
+      DOM.engPhonicsTip.textContent = tip;
+      DOM.engPhonicsTip.onclick = () => SoundSystem.speakEnglish(q.speak_text || q.display_text || firstChar);
+    },
+
     renderSidebars(q) {
+      this.updateHoorayPhonicsTip(q);
       if (!DOM.engLeftCards || !DOM.engRightCards || !q) return;
 
       // 左側：本題主角圖卡 + 選項中的圖文識字卡 (幫助小朋友以圖識字)
@@ -2950,6 +2997,30 @@
         }
       }
     });
+
+    if (DOM.btnEngVideo && DOM.engVideoModal && DOM.engVideoIframe) {
+      const PHONICS_VIDEOS = {
+        b1: "https://www.youtube.com/embed/hq3yfQnllfQ?rel=0",
+        b2: "https://www.youtube.com/embed/BELlZKpi1Zs?rel=0"
+      };
+      const openPhonicsVideo = (book) => {
+        DOM.engVideoIframe.src = PHONICS_VIDEOS[book] || PHONICS_VIDEOS.b1;
+        if (DOM.btnEngVidB1) DOM.btnEngVidB1.classList.toggle("active", book === "b1");
+        if (DOM.btnEngVidB2) DOM.btnEngVidB2.classList.toggle("active", book === "b2");
+        DOM.engVideoModal.style.display = "flex";
+      };
+      const closePhonicsVideo = () => {
+        DOM.engVideoModal.style.display = "none";
+        DOM.engVideoIframe.src = "";
+      };
+      DOM.btnEngVideo.addEventListener("click", () => openPhonicsVideo("b1"));
+      if (DOM.btnCloseEngVideo) DOM.btnCloseEngVideo.addEventListener("click", closePhonicsVideo);
+      if (DOM.btnEngVidB1) DOM.btnEngVidB1.addEventListener("click", () => openPhonicsVideo("b1"));
+      if (DOM.btnEngVidB2) DOM.btnEngVidB2.addEventListener("click", () => openPhonicsVideo("b2"));
+      DOM.engVideoModal.addEventListener("click", (e) => {
+        if (e.target === DOM.engVideoModal) closePhonicsVideo();
+      });
+    }
 
     // 數學模式切換
     DOM.mathModeBtns.forEach(btn => {
