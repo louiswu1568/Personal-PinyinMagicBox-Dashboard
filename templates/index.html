@@ -981,7 +981,8 @@
     </div>
   </div>
 
-  <!-- 引入 v3.0 學習核心資料層與遊戲主邏輯 -->
+  <!-- 引入全站中文字注音標註引擎、v3.0 學習核心資料層與遊戲主邏輯 -->
+  <script src="{{ url_for('static', filename='js/zhuyin_ui.js') }}?v={{ v | default('20261106') }}"></script>
   <script src="{{ url_for('static', filename='js/progress.js') }}?v={{ v | default('20261106') }}"></script>
   <script src="{{ url_for('static', filename='js/game.js') }}?v={{ v | default('20261106') }}"></script>
 </body>

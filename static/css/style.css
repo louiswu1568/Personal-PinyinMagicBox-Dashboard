@@ -3602,3 +3602,17 @@ body.vault-locked .app-container {
   cursor: pointer;
   margin-top: 10px;
 }
+
+/* 全站中文字注音標註樣式 (UI Ruby) */
+ruby.ui-ruby {
+  ruby-position: over;
+  ruby-align: center;
+  margin: 0 0.5px;
+}
+ruby.ui-ruby rt {
+  font-size: 0.52em;
+  font-weight: 600;
+  line-height: 1.1;
+  color: inherit;
+  opacity: 0.88;
+}
