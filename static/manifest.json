@@ -4,7 +4,7 @@
   "description": "專為國小一年級學童打造的注音、英文、數學與 99 乘法表互動練習平台",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "any",
   "background_color": "#fff5f8",
   "theme_color": "#ff6b9d",

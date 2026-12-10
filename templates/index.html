@@ -6,6 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小小魔法學習樂園 🎀 河堤國小 × 康軒版（注音・英文・數學・99乘法表）</title>
   <meta name="description" content="專為河堤國小一年級學童量身打造的學習評量與新挑戰測驗卷練習樂園，包含康軒版國語注音、雙語英文、數學與 99 乘法表！">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#ff6b9d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="魔法學習樂園">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v | default('20261106') }}">
 </head>
 
@@ -1001,6 +1008,13 @@
   <script src="{{ url_for('static', filename='js/zhuyin_ui.js') }}?v={{ v | default('20261106') }}"></script>
   <script src="{{ url_for('static', filename='js/progress.js') }}?v={{ v | default('20261106') }}"></script>
   <script src="{{ url_for('static', filename='js/game.js') }}?v={{ v | default('20261106') }}"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 
 </html>
