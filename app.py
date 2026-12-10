@@ -28,10 +28,13 @@ app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
 @app.after_request
 def add_no_cache_headers(response):
-    """禁止瀏覽器快取靜態資源與 API 回應，確保每次載入皆為最新題庫與前端邏輯"""
-    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
-    response.headers["Pragma"] = "no-cache"
-    response.headers["Expires"] = "0"
+    """靜態資源改走 Vercel Edge CDN 快取 (Fast Data Transfer)，HTML 與 API 維持禁止快取"""
+    if request.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "public, max-age=86400, s-maxage=86400"
+    else:
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
     return response
 
 
