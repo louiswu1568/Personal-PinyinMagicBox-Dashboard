@@ -19,7 +19,7 @@ import urllib.error
 import threading
 import webbrowser
 from typing import Dict, Any, List, Optional
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, send_from_directory
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
 app.config["JSON_AS_ASCII"] = False
@@ -375,6 +375,23 @@ def index():
     """渲染前端遊戲主頁面（僅 Vercel 雲端環境啟用安全金庫鎖定，本地 localhost 免鎖定）"""
     is_cloud = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
     return render_template("index.html", v=int(time.time()), vault_enabled=is_cloud)
+
+
+@app.route("/manifest.json")
+def pwa_manifest():
+    """提供 PWA Web App Manifest（供平板／手機加入主畫面）"""
+    resp = send_from_directory(app.static_folder, "manifest.json", mimetype="application/manifest+json")
+    resp.headers["Cache-Control"] = "public, max-age=86400, s-maxage=86400"
+    return resp
+
+
+@app.route("/sw.js")
+def pwa_service_worker():
+    """提供根路徑 Service Worker（確保作用域涵蓋全站 /）"""
+    resp = send_from_directory(app.static_folder, "sw.js", mimetype="application/javascript")
+    resp.headers["Service-Worker-Allowed"] = "/"
+    resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 # ==============================

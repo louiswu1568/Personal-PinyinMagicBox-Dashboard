@@ -479,11 +479,14 @@
                 <button type="button" class="audio-btn" id="btn-eng-speak" title="聽發音">
                   <span>🔊 Listen (聽發音)</span>
                 </button>
-                <button type="button" class="audio-btn" id="btn-eng-video" title="觀看 Hooray Phonics 影音律動" style="background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; border-color: #f43f5e;">
+                <button type="button" class="audio-btn" id="btn-eng-video" title="觀看 Hooray Phonics 影音律動"
+                  style="background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; border-color: #f43f5e;">
                   <span>🎬 影音律動</span>
                 </button>
               </div>
-              <div class="eng-phonics-tip" id="eng-phonics-tip" style="margin: 8px auto 4px; padding: 8px 14px; border-radius: 12px; background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; font-size: 0.92rem; font-weight: 700; max-width: 92%; cursor: pointer;" title="點我聽發音口訣">
+              <div class="eng-phonics-tip" id="eng-phonics-tip"
+                style="margin: 8px auto 4px; padding: 8px 14px; border-radius: 12px; background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; font-size: 0.92rem; font-weight: 700; max-width: 92%; cursor: pointer;"
+                title="點我聽發音口訣">
                 🎶 翰林 Hooray Phonics 第1冊：A a /æ/ /æ/ apple 🍎
               </div>
               <div class="english-prompt-text" id="eng-prompt-text">
@@ -559,7 +562,8 @@
           <div class="math-top-meta-row">
             <div class="math-badge-tag" id="math-unit-badge">數數看</div>
             <div class="math-zhuyin-helper-bar">
-              <span class="zhuyin-helper-badge" id="math-zhuyin-badge" title="所有題目皆附帶教育部標準注音與標點符號，方便小一學童自己讀題！">📖 注音標點助讀已開啟</span>
+              <span class="zhuyin-helper-badge" id="math-zhuyin-badge" title="所有題目皆附帶教育部標準注音與標點符號，方便小一學童自己讀題！">📖
+                注音標點助讀已開啟</span>
               <button type="button" class="audio-btn-sm" id="btn-math-speak" title="朗讀數學題目">🔊 讀題目</button>
             </div>
           </div>
@@ -819,7 +823,8 @@
   </div>
 
   <!-- ★ 安全金庫解鎖彈窗 (與 FinanceFree-XQ-Pub 同源之密碼保護機制，僅雲端版本啟用) ★ -->
-  <div id="vault-modal" class="vault-modal-backdrop" style="display:{% if vault_enabled %}flex{% else %}none{% endif %};" role="dialog" aria-modal="true">
+  <div id="vault-modal" class="vault-modal-backdrop"
+    style="display:{% if vault_enabled %}flex{% else %}none{% endif %};" role="dialog" aria-modal="true">
     <div class="vault-dialog">
       <div class="vault-icon-wrap">
         <div class="vault-glow-circle">🔐</div>
@@ -961,22 +966,33 @@
   </div>
 
   <!-- ★ 翰林 Hooray Phonics 第 1、2 冊影音律動彈窗 ★ -->
-  <div id="eng-video-modal" class="vault-modal-backdrop" style="display:none; z-index:9999;" role="dialog" aria-modal="true">
-    <div class="line-apply-modal-card" style="max-width:680px; width:92%; background:#fff; color:#1e293b; border:3px solid #fda4af;">
+  <div id="eng-video-modal" class="vault-modal-backdrop" style="display:none; z-index:9999;" role="dialog"
+    aria-modal="true">
+    <div class="line-apply-modal-card"
+      style="max-width:680px; width:92%; background:#fff; color:#1e293b; border:3px solid #fda4af;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h2 style="font-size:1.15rem; font-weight:800; color:#be123c; margin:0;">🎬 翰林 Hooray Phonics 影音律動教室</h2>
-        <button type="button" id="btn-close-eng-video" style="background:none; border:none; color:#64748b; font-size:1.5rem; cursor:pointer;">&times;</button>
+        <button type="button" id="btn-close-eng-video"
+          style="background:none; border:none; color:#64748b; font-size:1.5rem; cursor:pointer;">&times;</button>
       </div>
       <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-        <button type="button" id="btn-eng-vid-b1" class="unit-btn active" style="padding:6px 12px; font-size:0.85rem;">📘 第 1 冊 (A–M 自然發音歌)</button>
-        <button type="button" id="btn-eng-vid-b2" class="unit-btn" style="padding:6px 12px; font-size:0.85rem;">📗 第 2 冊 (N–Z 與短母音拼讀)</button>
+        <button type="button" id="btn-eng-vid-b1" class="unit-btn active"
+          style="padding:6px 12px; font-size:0.85rem;">📘 第 1 冊 (A–M 自然發音歌)</button>
+        <button type="button" id="btn-eng-vid-b2" class="unit-btn" style="padding:6px 12px; font-size:0.85rem;">📗 第 2 冊
+          (N–Z 與短母音拼讀)</button>
       </div>
-      <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#0f172a;">
-        <iframe id="eng-video-iframe" src="" title="Hooray Phonics Video" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div
+        style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; background:#0f172a;">
+        <iframe id="eng-video-iframe" src="" title="Hooray Phonics Video"
+          style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
       </div>
-      <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.82rem; color:#475569;">
+      <div
+        style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.82rem; color:#475569;">
         <span>💡 看完律動歌再刷題，記憶力加倍喔！</span>
-        <a id="eng-video-ext-link" href="https://www.youtube.com/results?search_query=翰林+Hooray+Phonics" target="_blank" style="color:#e11d48; font-weight:700; text-decoration:underline;">🔗 在 YouTube 搜尋更多 Hooray Phonics 教學</a>
+        <a id="eng-video-ext-link" href="https://www.youtube.com/results?search_query=翰林+Hooray+Phonics" target="_blank"
+          style="color:#e11d48; font-weight:700; text-decoration:underline;">🔗 在 YouTube 搜尋更多 Hooray Phonics 教學</a>
       </div>
     </div>
   </div>
